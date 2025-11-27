@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Darah Thalassemia - Beranda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        :root {
+            --primary-color: #E8FF00;
+            --dark-color: #1a1a1a;
+            --text-color: #333;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo-sekolah {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.2) 0%, rgba(189, 33, 48, 0.2) 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-section .lead {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        
+        .deskripsi-section {
+            background: white;
+            padding: 60px 0;
+        }
+        
+        .deskripsi-content {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(189, 33, 48, 0.1) 100%);
+            padding: 40px;
+            border-radius: 10px;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .menu-section {
+            padding: 60px 0;
+        }
+        
+        .menu-card {
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #dc3545;
+        }
+        
+        .menu-card i {
+            font-size: 3rem;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        
+        .menu-card h5 {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .menu-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .foto-kegiatan-section {
+            background: white;
+            padding: 60px 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+            background-color: #f0f0f0;
+            display: block;
+            color: #999;
+        }
+
+        .gallery-item .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .testimoni-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .testimoni-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .testimoni-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .testimoni-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #dc3545;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+        
+        .testimoni-name {
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .testimoni-text {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .rating {
+            color: #ffc107;
+            margin-top: 10px;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-primary {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+        
+        .btn-primary:hover {
+            background-color: #bd2130;
+            border-color: #bd2130;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="img/smk-hidayah-150x150.png" alt="SMK Hidayah" class="logo-sekolah">
+                <i class="fas fa-droplet me-2"></i>Donor Darah Thalassemia
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#syarat-donor">Syarat Donor</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cara_donor.php">Cara Donor</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kegiatan">Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimoni">Testimoni</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-danger text-white" href="login.php">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Beranda -->
+    <section id="beranda" class="hero-section" style="background-image: url('img/GwY3ZteXcAAxT6t.png');">
+        <div class="hero-content">
+            <div class="container">
+                <h1><i class="fas fa-heart me-2"></i>Selamat Datang</h1>
+                <p>Pusat Donor Darah Thalassemia Indonesia</p>
+                <p class="lead">Bersama kita selamatkan nyawa, satu tetes darah untuk masa depan yang lebih baik</p>
+                <a href="cara_donor.php" class="btn btn-light btn-lg">Mulai Donor Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deskripsi Section -->
+    <section class="deskripsi-section" id="tentang">
+        <div class="container">
+            <h2 class="mb-4 text-center fw-bold">Apa itu thalassemia</h2>
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="deskripsi-content">
+                        <h5 class="mb-3">Mari mengenal apakah itu Thalassemia?</h5>
+                        <p>
+                           
+                        </p>
+                        Thalassemia adalah penyakit kelainan darah genetik yang menyebabkan tubuh kekurangan atau tidak 
+                        bisa memproduksi protein hemoglobin yang sehat.Penyakit ini diturunkan dari orang tua kepada anak melalui gen, bukan penyakit
+                        menular.
+                        <p>
+                            pasien thalassemia mayor (berat) memerlukan tranfusi darah secara rutin seumur hidup
+                            ,biasanya setiap 2 hingga 5 minggu sekali. Saat ini pasien thalassemia kesulitan mencari pendonor darah tetap bagi dirinya
+                        </p>
+                        <p>
+                            <strong>Mari menjadi bagian dari gerakan sosial ini dan berikan dampak positif untuk masyarakat!</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="syarat-donor">
+        <div class="container">
+            <h2 class="mb-5 text-center fw-bold">Syarat dan Cara Donor</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="menu-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h5 id="syarat-donor-title">Syarat Donor</h5>
+                        <p>Pelajari persyaratan kesehatan dan usia untuk menjadi pendonor darah yang sehat dan aman.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="menu-card">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h5 id="cara-donor-title">Cara Donor</h5>
+                        <p>Proses yang mudah dan cepat untuk memulai donasi darah Anda dan membantu pasien.</p>
+                        <a href="cara_donor.php" class="btn btn-sm btn-outline-primary mt-3">Daftar Sekarang</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="menu-card">
+                        <i class="fas fa-images"></i>
+                        <h5>Galeri Kegiatan</h5>
+                        <p>Lihat dokumentasi kegiatan donor darah dan program sosial kami sepanjang tahun.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="menu-card">
+                        <i class="fas fa-comments"></i>
+                        <h5>Testimoni</h5>
+                        <p>Dengarkan cerita inspiratif dari para pendonor dan pasien yang telah membantu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Syarat Donor Modal Content -->
+    <section class="deskripsi-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <h3 class="mb-4 fw-bold">✓ Syarat-Syarat Menjadi Pendonor</h3>
+                    <div class="deskripsi-content">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Usia:</strong> 17 - 60 tahun (usia minimal 17 tahun dengan persetujuan orang tua)
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Berat Badan:</strong> Minimal 45 kg
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Tekanan Darah:</strong> Sistol 110-160 mmHg, Diastol 70-100 mmHg
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Hemoglobin:</strong> Minimum 12 g/dL untuk perempuan, 13 g/dL untuk laki-laki
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Kesehatan Umum:</strong> Dalam kondisi sehat dan tidak sedang sakit
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Riwayat Penyakit:</strong> Tidak memiliki penyakit menular (HIV, Hepatitis, Sifilis)
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Periode Donor:</strong> Minimal 3 bulan sejak donor terakhir
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check text-success me-2"></i>
+                                <strong>Identitas:</strong> Membawa KTP/SIM atau identitas resmi lainnya
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cara Donor Section -->
+    <section class="deskripsi-section" id="cara-donor">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <h3 class="mb-4 fw-bold">📋 Prosedur dan Cara Donor</h3>
+                    <div class="deskripsi-content">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <div style="font-size: 2rem; color: #dc3545; font-weight: 700; margin-bottom: 10px;">1</div>
+                                    <h6 class="fw-bold">Pendaftaran</h6>
+                                    <p>Datang ke lokasi kami dan lakukan pendaftaran dengan membawa identitas resmi</p>
+                                </div>
+                                <div class="mb-4">
+                                    <div style="font-size: 2rem; color: #dc3545; font-weight: 700; margin-bottom: 10px;">2</div>
+                                    <h6 class="fw-bold">Screening Awal</h6>
+                                    <p>Kami akan melakukan wawancara singkat dan pemeriksaan tekanan darah</p>
+                                </div>
+                                <div class="mb-4">
+                                    <div style="font-size: 2rem; color: #dc3545; font-weight: 700; margin-bottom: 10px;">3</div>
+                                    <h6 class="fw-bold">Pemeriksaan Darah</h6>
+                                    <p>Test hemoglobin dan pemeriksaan golongan darah untuk memastikan kualitas</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <div style="font-size: 2rem; color: #dc3545; font-weight: 700; margin-bottom: 10px;">4</div>
+                                    <h6 class="fw-bold">Proses Donor</h6>
+                                    <p>Berbaring nyaman dan proses donasi sekitar 5-10 menit, total 450ml darah</p>
+                                </div>
+                                <div class="mb-4">
+                                    <div style="font-size: 2rem; color: #dc3545; font-weight: 700; margin-bottom: 10px;">5</div>
+                                    <h6 class="fw-bold">Istirahat & Camilan</h6>
+                                    <p>Istirahat sebentar dan nikmati camilan serta minuman kami yang gratis</p>
+                                </div>
+                                <div class="mb-4">
+                                    <div style="font-size: 2rem; color: #dc3545; font-weight: 700; margin-bottom: 10px;">6</div>
+                                    <h6 class="fw-bold">Selesai</h6>
+                                    <p>Dapatkan sertifikat dan reward points untuk setiap donasi yang Anda lakukan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Kegiatan Section -->
+    <section class="foto-kegiatan-section" id="kegiatan">
+        <div class="container">
+            <h2 class="mb-5 text-center fw-bold">Galeri Kegiatan</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="img/Screenshot (543).png" alt="Kegiatan Donor 1" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="img/image-PEQEpvnJn-20929.webp" alt="Kegiatan Donor 2" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="img/Screenshot (503).png" alt="Kegiatan Donor 3" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="img/Screenshot_1.png" alt="Tim & Tenaga Medis" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="img/Screenshot (530).png" alt="Fasilitas" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="img/smk-hidayah-150x150.png" alt="SMK Hidayah - Dukungan" class="gallery-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section class="testimoni-section" id="testimoni">
+        <div class="container">
+            <h2 class="mb-5 text-center fw-bold">Testimoni Pendonor & Pasien</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimoni-card">
+                        <div class="testimoni-header">
+                            <div class="testimoni-avatar">BJ</div>
+                            <div>
+                                <div class="testimoni-name">Budi Jawa sunda</div>
+                                <small class="text-muted">Pendonor Tetap</small>
+                            </div>
+                        </div>
+                        <p class="testimoni-text">
+                            "Saya bangga bisa membantu pasien thalassemia. Program ini sangat terorganisir dan tim medisnya profesional. Terus semangat!( thats lame )"
+                        </p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimoni-card">
+                        <div class="testimoni-header">
+                            <div class="testimoni-avatar">SR</div>
+                            <div>
+                                <div class="testimoni-name">Siti  Dyamas tirta  baratha </div>
+                                <small class="text-muted">Keluarga Pasien</small>
+                            </div>
+                        </div>
+                        <p class="testimoni-text">
+                            "Ucapan terima kasih yang mendalam untuk semua pendonor. Darah Anda memberi harapan baru bagi anak kami untuk terus berjuang. senggaknya gk ok gas ok gas"
+                        </p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimoni-card">
+                        <div class="testimoni-header">
+                            <div class="testimoni-avatar">AH</div>
+                            <div>
+                                <div class="testimoni-name">Ahmad tahalu asik</div>
+                                <small class="text-muted">Pendonor Baru</small>
+                            </div>
+                        </div>
+                        <p class="testimoni-text">
+                            "Awalnya grogi, tapi prosesnya cepat dan painless. Staf sangat ramah dan membuat saya nyaman. Bakal donor lagi! mungkin ya."
+                        </p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-droplet me-2"></i>Donor Darah Thalassemia
+                    </h6>
+                    <p>Pusat donor darah yang peduli pada kesehatan masyarakat Indonesia, khususnya pasien thalassemia.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">Menu Cepat</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#syarat-donor">Syarat Donor</a></li>
+                        <li><a href="#cara-donor">Cara Donor</a></li>
+                        <li><a href="#testimoni">Testimoni</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">Hubungi Kami</h6>
+                    <p>
+                        <i class="fas fa-map-marker-alt me-2"></i>Jalan ke kota lama<br>
+                        <i class="fas fa-phone me-2"></i>0882-3812-2028<br>
+                        <i class="fas fa-envelope me-2"></i> zaenalhabibi16@gmail.com<br>
+                        <i class="fas fa-clock me-2"></i>Buka: Senin - Jumat 08:00 - 17:00
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 HABibi zaenal abidin . KOPI KANAN.</p>
+                <p class="small text-muted mt-2">Dengan dukungan dari <strong>SMK Kesehatan Anda</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling untuk menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

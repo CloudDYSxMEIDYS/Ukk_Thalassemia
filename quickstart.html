@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Start - Donor Darah Thalassemia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f8f9fa; padding: 20px 0; }
+        .guide-section { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .guide-section h3 { color: #dc3545; font-weight: 700; margin-bottom: 15px; border-bottom: 2px solid #E8FF00; padding-bottom: 10px; }
+        .step-box { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #dc3545; }
+        .step-box strong { color: #dc3545; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; }
+        .link-box { background: #E8FF00; padding: 12px; border-radius: 8px; margin: 10px 0; }
+        .link-box a { color: #dc3545; font-weight: 700; text-decoration: none; }
+        .link-box a:hover { text-decoration: underline; }
+        .flow-chart { background: white; padding: 20px; border-radius: 10px; border: 2px dashed #dc3545; margin: 15px 0; }
+        .flow-item { display: inline-block; background: #dc3545; color: white; padding: 10px 15px; border-radius: 5px; margin: 5px; font-size: 0.9rem; }
+        .flow-arrow { display: inline-block; margin: 0 5px; color: #dc3545; }
+        table { width: 100%; margin-top: 10px; }
+        table th { background: #dc3545; color: white; }
+        table td { padding: 8px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div style="text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%); color: white; border-radius: 10px;">
+        <h1><i class="fas fa-droplet me-2"></i>Donor Darah Thalassemia</h1>
+        <p>Quick Start Guide & Cheat Sheet</p>
+    </div>
+
+    <!-- SETUP SECTION -->
+    <div class="guide-section">
+        <h3><i class="fas fa-tools me-2"></i>Setup Awal (First Time)</h3>
+        
+        <div class="step-box">
+            <strong>Step 1: Buka phpMyAdmin</strong><br>
+            → <code>http://localhost/phpmyadmin</code>
+        </div>
+
+        <div class="step-box">
+            <strong>Step 2: Create Database</strong><br>
+            SQL: <code>CREATE DATABASE db_thalasemia;</code>
+        </div>
+
+        <div class="step-box">
+            <strong>Step 3: Import database.sql</strong><br>
+            File: <code>C:\xampp\htdocs\Ukk_Thalassemia\database.sql</code>
+        </div>
+
+        <div class="step-box">
+            <strong>Step 4: Generate Password Hash</strong><br>
+            → <a href="hash_password.php" style="color: #dc3545; font-weight: 700;">hash_password.php</a>
+        </div>
+
+        <div class="step-box">
+            <strong>Step 5: Insert Admin ke tb_admin</strong><br>
+            - username: <code>admin</code><br>
+            - nama: <code>Administrator</code><br>
+            - password: <strong>[paste hash dari step 4]</strong><br>
+            - level: <code>superadmin</code>
+        </div>
+
+        <div class="link-box">
+            <i class="fas fa-book me-2"></i>
+            <a href="SETUP_ADMIN.md" target="_blank">📖 Baca Panduan Lengkap</a>
+        </div>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <div class="guide-section">
+        <h3><i class="fas fa-sign-in-alt me-2"></i>Login Admin</h3>
+        
+        <div style="text-align: center; margin: 20px 0;">
+            <a href="login.php" class="btn btn-danger btn-lg">
+                <i class="fas fa-lock me-2"></i>LOGIN ADMIN
+            </a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Isi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Username</strong></td>
+                    <td><code>admin</code> (atau username yang dibuat)</td>
+                </tr>
+                <tr>
+                    <td><strong>Password</strong></td>
+                    <td><code>admin123</code> (password asli, BUKAN hash)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 15px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+            <strong><i class="fas fa-info-circle me-2"></i>Auto Redirect</strong><br>
+            • Superadmin/Admin → <strong>Dashboard</strong><br>
+            • Operator → <strong>Penjadwalan Pendonor</strong>
+        </div>
+    </div>
+
+    <!-- USER FLOWS -->
+    <div class="guide-section">
+        <h3><i class="fas fa-project-diagram me-2"></i>Alur Pengguna</h3>
+
+        <h5 style="color: #666; margin-top: 20px; margin-bottom: 10px;">🟢 PUBLIC - Pendonor Umum</h5>
+        <div class="flow-chart">
+            <div class="flow-item">Buka index.html</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Klik "Daftar Sekarang"</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">cara_donor.php</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Isi Form</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">✓ Sukses</div>
+        </div>
+
+        <h5 style="color: #666; margin-top: 20px; margin-bottom: 10px;">🔴 ADMIN - Superadmin/Admin</h5>
+        <div class="flow-chart">
+            <div class="flow-item">login.php</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Admin/Pass</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">dashboard.php</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Lihat Stats</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Manage Data</div>
+        </div>
+
+        <h5 style="color: #666; margin-top: 20px; margin-bottom: 10px;">🟡 OPERATOR - Penjadwalan</h5>
+        <div class="flow-chart">
+            <div class="flow-item">login.php</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Operator/Pass</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">admin_schedule.php</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Pilih Pendonor</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">Set Jadwal</div>
+        </div>
+    </div>
+
+    <!-- URLS REFERENCE -->
+    <div class="guide-section">
+        <h3><i class="fas fa-map me-2"></i>URL Reference</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Halaman</th>
+                    <th>URL</th>
+                    <th>Akses</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Beranda</td>
+                    <td><code>http://localhost/Ukk_Thalassemia/</code></td>
+                    <td>Public</td>
+                </tr>
+                <tr>
+                    <td>Pendaftaran Pendonor</td>
+                    <td><code>http://localhost/Ukk_Thalassemia/cara_donor.php</code></td>
+                    <td>Public</td>
+                </tr>
+                <tr>
+                    <td>Konfirmasi Donor</td>
+                    <td><code>http://localhost/Ukk_Thalassemia/donor_success.php</code></td>
+                    <td>Public</td>
+                </tr>
+                <tr>
+                    <td>Admin Login</td>
+                    <td><code>http://localhost/Ukk_Thalassemia/login.php</code></td>
+                    <td>Public</td>
+                </tr>
+                <tr>
+                    <td>Dashboard</td>
+                    <td><code>http://localhost/Ukk_Thalassemia/dashboard.php</code></td>
+                    <td>Admin Only</td>
+                </tr>
+                <tr>
+                    <td>Penjadwalan</td>
+                    <td><code>http://localhost/Ukk_Thalassemia/admin_schedule.php</code></td>
+                    <td>Operator+</td>
+                </tr>
+                <tr>
+                    <td>Password Hash Generator</td>
+                    <td><code>http://localhost/Ukk_Thalassemia/hash_password.php</code></td>
+                    <td>Public</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- DATABASE SCHEMA -->
+    <div class="guide-section">
+        <h3><i class="fas fa-database me-2"></i>Database Tables</h3>
+
+        <h5 style="color: #666; margin-top: 15px;">📋 tb_admin - Admin Accounts</h5>
+        <code>id_admin | username | nama | password | level</code>
+
+        <h5 style="color: #666; margin-top: 15px;">👥 tb_pendonor - Donor Data</h5>
+        <code>id_pendonor | nama_pendonor | alamat | umur | golongan_darah | berat_badan | no_hp | ...</code>
+
+        <h5 style="color: #666; margin-top: 15px;">🏥 tb_pasien - Patient Data</h5>
+        <code>id_pasien | nama_pasien | alamat | umur | golongan_darah | ...</code>
+
+        <h5 style="color: #666; margin-top: 15px;">📝 tb_operator - Donation Records</h5>
+        <code>id_operator | id_admin | pendonor_masuk | jadwal_screening | hasil_screening | tanggal_donor | ...</code>
+
+        <h5 style="color: #666; margin-top: 15px;">🎁 tb_reward - Reward Points</h5>
+        <code>id_reward | id_pendonor | points | deskripsi | tanggal_berlaku</code>
+
+        <h5 style="color: #666; margin-top: 15px;">💬 tb_blaspesan - Messages/Notifications</h5>
+        <code>id_kirim | jenis_pesan | kirim_ke | trigger_waktu</code>
+    </div>
+
+    <!-- TROUBLESHOOTING -->
+    <div class="guide-section">
+        <h3><i class="fas fa-wrench me-2"></i>Troubleshooting</h3>
+
+        <div class="step-box" style="border-left-color: #dc3545; background: #ffe5e5;">
+            <strong style="color: #dc3545;">❌ Error: "Koneksi gagal ke database"</strong><br>
+            ✓ Pastikan MySQL running (XAMPP panel)<br>
+            ✓ Cek config di <code>connect_db.php</code>
+        </div>
+
+        <div class="step-box" style="border-left-color: #dc3545; background: #ffe5e5;">
+            <strong style="color: #dc3545;">❌ Error: "Username tidak ditemukan"</strong><br>
+            ✓ Cek di phpMyAdmin, apakah admin sudah di-insert?<br>
+            ✓ Cek typo di username
+        </div>
+
+        <div class="step-box" style="border-left-color: #dc3545; background: #ffe5e5;">
+            <strong style="color: #dc3545;">❌ Error: "Password salah"</strong><br>
+            ✓ Gunakan password ASLI, bukan hash<br>
+            ✓ Pastikan password sudah di-hash dengan bcrypt
+        </div>
+
+        <div class="step-box" style="border-left-color: #28a745; background: #e5ffe5;">
+            <strong style="color: #28a745;">💡 Lupa Password Admin?</strong><br>
+            1. Buka phpMyAdmin<br>
+            2. Klik tabel tb_admin<br>
+            3. Edit row admin<br>
+            4. Update password dengan hash baru (gunakan hash_password.php)<br>
+            5. Save
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="text-align: center; padding: 20px; color: #999;">
+        <p><i class="fas fa-check-circle me-2"></i>Quick Start Guide v1.0</p>
+        <p>
+            <a href="index.html" class="btn btn-outline-danger btn-sm">← Beranda</a>
+            <a href="start.html" class="btn btn-outline-danger btn-sm">← Entry Point</a>
+        </p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

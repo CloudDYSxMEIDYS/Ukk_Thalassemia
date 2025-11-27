@@ -1,0 +1,136 @@
+📋 DOKUMENTASI SISTEM
+====================
+
+DONOR DARAH THALASSEMIA INDONESIA
+
+✅ FILE-FILE YANG TELAH DIBUAT:
+
+1. DATABASE
+   ✓ database.sql - Skema database lengkap dengan 7 tabel
+
+2. HALAMAN PUBLIK
+   ✓ index.html - Beranda/Home page dengan:
+     - Hero section dengan tema merah (#dc3545) dan kuning (#E8FF00)
+     - Menu navigasi: Beranda, Syarat Donor, Cara Donor, Kegiatan, Testimoni
+     - Deskripsi program donor darah
+     - Syarat-syarat menjadi pendonor
+     - Prosedur dan cara donor (6 langkah)
+     - Galeri kegiatan (6 placeholder untuk foto)
+     - Section testimoni dengan 3 contoh testimonial
+     - Footer lengkap dengan info kontak
+
+3. AUTENTIKASI
+   ✓ login.php - Halaman login admin/operator dengan:
+     - Form username & password
+     - Integrasi database tb_admin
+     - Session management
+     - Validasi password hashing
+
+4. ADMIN PANEL
+   ✓ dashboard.php - Dashboard admin dengan:
+     - Sidebar navigation
+     - Statistik: Total Pendonor, Pasien, Donasi, Reward
+     - Tabel riwayat donasi terbaru
+     - Informasi penting
+     - Real-time data dari database
+   
+   ✓ logout.php - Logout dan destroy session
+
+5. STYLING
+   ✓ assets/css/style.css - CSS lengkap dengan:
+     - Color scheme merah & kuning
+     - Responsive design
+     - Animations
+     - Utility classes
+
+6. DATABASE CONFIG
+   ✓ connect_db.php - Koneksi database
+
+---
+
+📊 SKEMA DATABASE:
+
+1. tb_admin
+   - id_admin, username, nama, password, level
+
+2. tb_pendonor
+   - id_pendonor, nama_pendonor, alamat, umur, golongan_darah, 
+     berat_badan, tanggal_terakhir_donor, kesediaan_dicarikan_pasien, no_hp
+
+3. tb_pasien
+   - id_pasien, nama_pasien, alamat, umur, golongan_darah, 
+     kebutuhan_tranfusi, jadwal_tranfus_terdekat, kondisi, no_hp
+
+4. tb_operator
+   - id_operator, id_admin, username, pendonor_masuk, jadwal_screening, 
+     hasil_screening, pasien_tujuan, tanggal_donor, tanggal_tranfusi, kendala
+
+5. tb_reward
+   - id_reward, id_pendonor, power_reward, tanggal
+
+6. tb_blaspesan
+   - id_kirim, jenis_pesan, kirim_ke, trigger_waktu, nomor_hp_alternatif
+
+---
+
+🎨 FITUR YANG TERSEDIA:
+
+✓ Beranda dengan deskripsi program
+✓ Menu navigasi: Syarat Donor, Cara Donor, Kegiatan, Testimoni
+✓ Galeri kegiatan (6 tempat untuk foto)
+✓ Testimoni pendonor & pasien
+✓ Footer dengan info kontak
+✓ Warna tema: Merah (#dc3545) & Kuning (#E8FF00)
+✓ Responsive design (Mobile, Tablet, Desktop)
+✓ Login admin/operator
+✓ Dashboard dengan statistik real-time
+✓ Sidebar navigation
+✓ Session management
+
+---
+
+🚀 CARA MENGGUNAKAN:
+
+1. SETUP DATABASE
+   - Import file: database.sql ke MySQL
+   - Database name: db_thalasemia
+
+2. AKSES WEBSITE
+   - Beranda: http://localhost/Ukk_Thalassemia/
+   - Login: http://localhost/Ukk_Thalassemia/login.php
+
+3. LOGIN CREDENTIALS (setelah update password hash)
+   - Username: admin
+   - Password: (sesuai yang di-hash)
+
+4. NAVIGASI
+   - Klik menu untuk melihat berbagai section
+   - Tombol "Mulai Donor Sekarang" scroll ke syarat donor
+   - Smooth scroll untuk semua link internal
+
+---
+
+📝 TODO UNTUK LANJUTAN:
+
+1. Halaman pendonor.php - CRUD data pendonor
+2. Halaman pasien.php - CRUD data pasien
+3. Halaman operator.php - Manajemen operator
+4. Halaman reward.php - Manajemen reward
+5. Halaman profile.php - Edit profil admin
+6. Upload foto ke galeri kegiatan
+7. Dashboard dengan chart/grafik
+
+---
+
+⚠️ PERLU DIKETAHUI:
+
+1. Warna utama: #dc3545 (merah)
+2. Warna accent: #E8FF00 (kuning)
+3. Database sudah di-setup dengan struktur lengkap
+4. CSS sudah responsive (mobile-friendly)
+5. Password harus di-hash dengan bcrypt sebelum di-insert ke db
+
+---
+
+Version: 1.0
+Created: 26 November 2025

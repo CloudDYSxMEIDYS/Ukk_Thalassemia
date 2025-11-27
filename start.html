@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Donor Darah Thalassemia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .container-center {
+            max-width: 600px;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #dc3545;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .menu-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc3545;
+            transition: all 0.3s ease;
+        }
+        .menu-item:hover {
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(220, 53, 69, 0.15);
+            transform: translateX(5px);
+        }
+        .menu-item h5 {
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .menu-item p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .menu-item .btn {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container-center">
+    <div class="header">
+        <h1><i class="fas fa-droplet me-2"></i>Donor Darah Thalassemia</h1>
+        <p>Sistem Manajemen Donor Darah Indonesia</p>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 25px;">
+        <a href="quickstart.html" class="btn btn-info btn-sm">
+            <i class="fas fa-book me-2"></i>Quick Start Guide
+        </a>
+    </div>
+
+    <!-- PUBLIC SECTION -->
+    <div class="menu-item">
+        <h5><i class="fas fa-home me-2"></i>Publik / Umum</h5>
+        <p>Akses halaman informasi dan pendaftaran pendonor</p>
+        <a href="index.html" class="btn btn-outline-danger btn-sm">
+            <i class="fas fa-arrow-right me-2"></i>Ke Halaman Utama
+        </a>
+    </div>
+
+    <div class="menu-item">
+        <h5><i class="fas fa-user-plus me-2"></i>Pendaftaran Pendonor</h5>
+        <p>Daftar sebagai pendonor dan tunggu jadwal screening dari admin</p>
+        <a href="cara_donor.php" class="btn btn-danger btn-sm">
+            <i class="fas fa-arrow-right me-2"></i>Daftar Sekarang
+        </a>
+    </div>
+
+    <div class="menu-item">
+        <h5><i class="fas fa-check-circle me-2"></i>Konfirmasi Donor</h5>
+        <p>Sudah melakukan donor? Isikan data donasi Anda di sini</p>
+        <a href="donor_success.php" class="btn btn-outline-danger btn-sm">
+            <i class="fas fa-arrow-right me-2"></i>Konfirmasi
+        </a>
+    </div>
+
+    <div class="divider">
+        <i class="fas fa-lock me-2"></i> ADMIN SECTION
+    </div>
+
+    <!-- ADMIN SETUP -->
+    <div class="menu-item" style="border-left-color: #28a745; background: #f0fdf4;">
+        <h5><i class="fas fa-cog me-2"></i>Setup Admin Pertama</h5>
+        <p><strong>Belum punya akun admin?</strong><br>
+        Panduan lengkap membuat database, password hash, dan insert akun admin</p>
+        <a href="SETUP_ADMIN.md" class="btn btn-success btn-sm" target="_blank">
+            <i class="fas fa-book me-2"></i>Baca Panduan
+        </a>
+    </div>
+
+    <div class="menu-item" style="border-left-color: #007bff; background: #f0f7ff;">
+        <h5><i class="fas fa-key me-2"></i>Generate Password Hash</h5>
+        <p>Tool untuk generate bcrypt hash password admin. Hasilnya bisa langsung di-copy ke database</p>
+        <a href="hash_password.php" class="btn btn-info btn-sm">
+            <i class="fas fa-arrow-right me-2"></i>Ke Generator
+        </a>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div class="menu-item" style="border-left-color: #ffc107; background: #fffbf0;">
+        <h5><i class="fas fa-sign-in-alt me-2"></i>Login Admin / Operator</h5>
+        <p><strong>Untuk Admin, Superadmin, dan Operator</strong><br>
+        Masuk dengan username dan password Anda untuk akses panel admin</p>
+        <a href="login.php" class="btn btn-warning btn-sm">
+            <i class="fas fa-lock me-2"></i>Login Sekarang
+        </a>
+        <div style="margin-top: 12px; font-size: 0.85rem; color: #999;">
+            <i class="fas fa-info-circle me-1"></i>
+            <strong>Redirect otomatis berdasarkan level:</strong><br>
+            • Superadmin/Admin → Dashboard<br>
+            • Operator → Penjadwalan Pendonor
+        </div>
+    </div>
+
+    <hr style="margin: 30px 0; border-color: #e0e0e0;">
+
+    <div style="text-align: center; color: #999; font-size: 0.85rem;">
+        <p><i class="fas fa-info-circle me-2"></i>Sistem Thalassemia © 2025</p>
+        <p>Database: <code>db_thalasemia</code></p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
